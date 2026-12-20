@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('CLONE SCM') {
+            steps {
+                echo 'Cloning Mc-app project code'
+				git branch: 'main', url: 'https://github.com/devopstraininghub/mindcircuit13.git'
+            }
+        }
+		
+	stage('Build Artifact') {
+            steps {
+                echo 'generating artifact with maven build tool'
+				sh 'mvn clean install'
+            }
+        }
+		
+	stage('Docker image') {
+            steps {
+                sh 'docker build -t aideas.'
+            }
+        }
+		
+	stage('Docker image') {
+            steps {
+		sh 'docker run -d -p 9090:80 --name aideasinst aideas'
+	    }
+        } 
+    }
+}
